@@ -1,0 +1,16 @@
+/* Rose Luxury shared tokens. Locally bundled DM Sans is the offline fallback. */
+:root{--rose:#a23b63;--rose-hover:#85304f;--pearl:#fff8f6;--rose-blush:#f4dce4;--deep-plum:#38232e;--champagne:#c6a675;--display:'Plus Jakarta Sans','DM Sans','Noto Sans Tamil',sans-serif;--numeric:Inter,'DM Sans',sans-serif}
+body{font-family:var(--display);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body,input,textarea,select,button{font-family:var(--display);font-weight:500}
+body{--serif:var(--display)}
+h1,h2,h3{font-family:var(--display);font-weight:750;letter-spacing:-.045em;line-height:1.2}
+.logo{font:800 clamp(27px,2.6vw,40px)/1 var(--display);letter-spacing:-.065em;gap:7px;color:var(--plum)}
+.logo svg{height:40px;width:40px;stroke:currentColor}.wordmark-dot{color:var(--gold)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.48}.primary{background:var(--rose)!important;border-radius:10px;color:white!important;font-weight:700;min-height:44px;box-shadow:0 5px 12px #a23b631a}.primary:hover:not(:disabled){background:var(--rose-hover)!important;transform:translateY(-2px)}
+.outline{border-radius:10px;min-height:40px;background:var(--surface);border-color:var(--border);font-weight:650}
+input:not([type=checkbox]):not([type=radio]),textarea,select{border-radius:9px;min-width:0;max-width:100%;background:var(--surface);color:var(--ink);border-color:var(--border)}
+input:focus,textarea:focus,select:focus{border-color:var(--rose)}
+.local-demo-banner{background:#f4dce4;color:#752546;text-align:center;font:700 11px/1.5 var(--display);padding:7px 10px;letter-spacing:.04em;position:relative;z-index:21}
+.toast{background:#38232e;border-radius:10px;box-shadow:0 12px 36px #38232e30;font-weight:600;max-width:calc(100vw - 30px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

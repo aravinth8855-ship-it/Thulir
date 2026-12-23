@@ -1,0 +1,68 @@
+@media(min-width:701px){
+ .market-hero .market-hero-picture{mask-image:linear-gradient(to right,transparent,#000 var(--fade-end,66%))}
+ .market-hero.hero-product .market-hero-picture .market-hero-photo{object-fit:cover;object-position:50% 50%;background:transparent}
+ .market-hero.hero-product:after{background:linear-gradient(90deg,#390b27 0%,#501137 35%,#50113766 62%,transparent 90%)}
+ .product-page .product-layout{align-items:start;gap:clamp(20px,4vw,64px)}
+ .product-page .product-gallery{position:sticky;top:clamp(140px,11vw,205px);align-self:start}
+ .product-page .product-main-image{max-height:62vh;overflow:hidden}
+ .product-page .product-main-image img.detail{width:100%;height:100%;max-height:62vh;object-fit:contain}
+ .product-page .product-info{gap:12px;padding:0}
+ .product-page .product-info :is(h1,p,details,.delivery-box,.quantity-row){margin-block:0}
+ .product-page .product-info details{padding-block:12px}
+ .product-page .shelf{margin-block:26px;padding-block:0}
+ .home .shelf.r3-best .grid{grid-template-columns:repeat(var(--best-count),minmax(0,1fr));justify-items:center}
+ .home .shelf.r3-best .grid article{width:100%;max-width:340px}
+}
+@media(max-width:700px){
+ .market-hero.hero-product .market-hero-picture .market-hero-photo{object-fit:cover;object-position:center 35%}
+ .market-hero .market-hero-picture{mask-image:linear-gradient(black 36%,transparent 99%)}
+}
+.market-slide-controls button:not(.slide-dot),.marquee button.marquee-pause{width:34px;height:34px;min-width:34px;min-height:34px;border:1px solid #ffffff52;border-radius:50%;padding:0;background:#420f2ede;color:#fff;display:grid;place-items:center}
+.market-slide-controls button:not(.slide-dot) svg,.marquee button.marquee-pause svg{width:14px;height:14px;fill:currentColor;stroke-width:1.4}
+.grid .product>b{font-size:1rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;min-width:0}
+.grid .product>span.vendor{font-size:.84rem;font-weight:400;opacity:.82}
+.feedback form,.order-question form{display:grid;gap:14px}
+.feedback form{max-width:540px;margin:16px 0}
+.feedback fieldset{border:0;display:flex;gap:14px;flex-wrap:wrap;padding:8px 0}
+.feedback input[type=radio]{width:auto;margin-right:5px}
+.feedback article{border-top:1px solid #99889955;padding:16px 0;overflow-wrap:anywhere}
+.feedback summary{cursor:pointer;font-weight:600}
+.order-question{width:min(92vw,410px);margin:auto;border:none;padding:26px;border-radius:18px;background:#fff9f6;color:#39152a}
+.order-question::backdrop{background:#230e2199;backdrop-filter:blur(4px)}
+.order-question h2,.order-question p{margin:0}
+.order-question strong{font-size:1.7rem}
+.order-question form div{display:flex;gap:12px;flex-wrap:wrap}
+.order-question button{flex:1}
+[data-theme=dark] .order-question,.dark .order-question{background:#301d2b;color:#fff}
+@media(prefers-reduced-motion:no-preference){.order-question[open]{animation:confirm-in .2s ease-out}@keyframes confirm-in{from{opacity:0;transform:translateY(8px)}}}
+
+@media(min-width:701px) and (max-width:1100px){.home .shelf.r3-best .grid{grid-template-columns:repeat(min(var(--best-count),3),minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.order-question.leaving{animation:confirm-in .15s ease-in reverse both}}
+
+/* THULIR customer reviews refresh */
+.feedback{display:grid;gap:16px}
+.feedback>h2{margin:0 0 4px;color:var(--ink,#292226)}
+.feedback>article{display:grid;gap:9px;padding:18px 20px;margin:0;background:var(--surface,#fff);border:1px solid var(--border,#eadfe0);border-radius:16px;box-shadow:0 8px 24px rgba(80,19,38,.045)}
+.feedback>article>b{font-size:15px;letter-spacing:.01em;color:var(--ink,#292226)}
+.feedback>article>small{width:max-content;max-width:100%;padding:5px 9px;border-radius:30px;background:#f5e8eb;color:#701831;font-weight:600}
+.feedback>article>p{margin:0;line-height:1.65;color:var(--muted,#6e6165);overflow-wrap:anywhere}
+.feedback>article img{display:block;max-width:112px;max-height:112px;object-fit:cover;border-radius:10px;border:1px solid var(--border,#eadfe0)}
+.feedback>details{padding:14px 18px;background:var(--surface,#fff);border:1px solid var(--border,#eadfe0);border-radius:14px}
+.feedback>details summary{font-weight:600;color:#701831;cursor:pointer}
+@media(max-width:640px){.feedback>article{padding:15px;border-radius:13px}.feedback>h2{font-size:clamp(23px,6vw,30px)}}
+
+/* Product names remain a single tidy line on mobile and desktop. */
+.grid .product>b{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;min-width:0;line-height:1.35}
+
+/* THULIR: consistent compact product-card rhythm on desktop and mobile. */
+.grid .product{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:stretch;gap:0;min-width:0;text-align:left;}
+.grid .product .picture{margin-bottom:8px;}
+.grid .product>b{display:block;margin:0!important;padding:0!important;line-height:1.3!important;min-height:1.3em;max-height:1.3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.grid .product>span.vendor{display:block;margin:4px 0 0!important;padding:0!important;min-height:0!important;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.grid .product .price{margin:7px 0 0!important;padding:0!important;min-height:22px;line-height:1.25!important;}
+@media(max-width:700px){
+ .grid .product .picture{margin-bottom:7px;}
+ .grid .product>b{font-size:12px!important;line-height:1.25!important;min-height:1.25em;max-height:1.25em;}
+ .grid .product>span.vendor{margin-top:3px!important;font-size:11px!important;line-height:1.2!important;}
+ .grid .product .price{margin-top:5px!important;font-size:13px!important;}
+}

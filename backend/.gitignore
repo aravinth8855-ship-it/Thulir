@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.secret
+*.sqlite*
+photos/*-*.webp
+
+.secret.demo
+photo-backup-*/
+*.sqlite
+
+private-originals/
+photo-backup-*/

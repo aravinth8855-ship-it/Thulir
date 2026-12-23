@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const root = new URL("../user-website/src/", import.meta.url);
+const onboarding = readFileSync(new URL("SellerOnboarding.jsx", root), "utf8");
+const appEntry = readFileSync(new URL("main.jsx", root), "utf8");
+const styles = readFileSync(new URL("seller-registration-refinement.css", root), "utf8");
+assert.match(onboarding, /const channel\s*=\s*"email"/);
+assert.match(onboarding, /Email OTP Verification/);
+assert.doesNotMatch(onboarding, /Verify using|SMS OTP|setChannel/);
+assert.match(onboarding, /onboard-email-verification/);
+assert.match(styles, /@media \(max-width: 600px\)/);
+assert.match(appEntry, /seller-registration-refinement\.css/);
+console.log("PASS: seller registration exposes Email OTP only and loads its responsive redesign.");

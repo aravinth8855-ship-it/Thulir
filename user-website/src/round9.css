@@ -1,0 +1,60 @@
+
+/* Keep these offer rules identical in the two independent Vite builds. */
+.campaign-tile[class]{container-type:inline-size;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:0;background:#f5d2d9;color:#4d0b30}
+.campaign-tile.offer-1{background:#4d0b30;color:#fff5eb}
+.campaign-tile[class]::after{content:none}
+.campaign-tile[class]>.campaign-copy{box-sizing:border-box;width:56%;padding:clamp(12px,4cqw,32px) 2cqw clamp(12px,4cqw,32px) 4cqw;min-height:49cqw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(5px,1.3cqw,10px);overflow-wrap:anywhere}
+.campaign-tile[class] picture{position:absolute;inset:0 0 0 auto;width:44%;display:grid;place-items:center;overflow:hidden;z-index:0}
+.campaign-tile[class] picture img{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;transform:none}
+.campaign-tile .campaign-copy :is(.eyebrow,h2,p,.price,.price *){color:inherit;margin:0}
+.campaign-tile .campaign-copy .eyebrow{font-size:clamp(9px,1.8cqw,12px);letter-spacing:.12em;line-height:1.4;text-transform:uppercase;font-weight:700}
+.campaign-tile .campaign-copy h2{font-size:clamp(18px,5.1cqw,36px);line-height:1.14;letter-spacing:-.04em;text-wrap:balance}
+.campaign-tile .campaign-copy p{font-size:clamp(12px,2.65cqw,16px);line-height:1.4}
+.campaign-tile .campaign-copy .price{display:flex;align-items:baseline;gap:2px 6px;flex-wrap:wrap;font-size:clamp(11px,2.3cqw,14px)}
+.campaign-tile .campaign-copy .price strong{font-size:clamp(17px,4cqw,25px)}
+.campaign-tile .campaign-copy .primary{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;min-height:42px;margin:1cqw 0 0;font-size:clamp(12px,2.5cqw,15px);font-weight:700;background:#671339!important;color:#fff!important;border-radius:5px;max-width:100%;white-space:normal}
+.campaign-tile.offer-1 .campaign-copy .primary{background:#f9e2ba!important;color:#4d0b30!important}
+.offer-banner-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:850px){.offer-banner-row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){
+ .market-offer.campaign-tile{--entry:-18px;--drift:.48;--curtain:inset(0 100% 0 0)}
+ .market-offer.campaign-tile.offer-1{--entry:18px;--curtain:inset(0 0 0 100%)}
+ .campaign-tile[data-revealed] picture{animation:offer-curtain .78s cubic-bezier(.2,.75,.2,1) backwards}
+ .campaign-tile.market-offer picture img{transform:translateY(calc(var(--py,0px) * var(--drift))) scale(.94)}
+ .campaign-tile[data-revealed] picture img{animation:offer-focus 1s ease-out backwards}
+ .campaign-tile[data-revealed]:not(:focus-within) .campaign-copy>*{animation:offer-enter .52s cubic-bezier(.2,.75,.2,1) backwards}
+ .campaign-tile[data-revealed] .campaign-copy>h2{animation-delay:55ms!important}
+ .campaign-tile[data-revealed] .campaign-copy>p{animation-delay:105ms!important}
+ .campaign-tile[data-revealed] .campaign-copy>.offer-price{animation-delay:155ms!important}
+ .campaign-tile[data-revealed] .campaign-copy>.primary{animation-delay:205ms!important}
+ @keyframes offer-enter{from{opacity:0;transform:translateX(var(--entry))}}
+ @keyframes offer-curtain{from{clip-path:var(--curtain)}to{clip-path:inset(0)}}
+ @keyframes offer-focus{from{scale:.94}to{scale:1}}
+ @media(max-width:650px){
+  .market-offer.campaign-tile{--entry:-8px;--drift:.2}
+  .market-offer.campaign-tile.offer-1{--entry:8px}
+  .campaign-tile[data-revealed] picture{animation-duration:.52s}
+ }
+}
+.order-actions .order-review{flex:1 0 100%;width:100%;min-width:0}
+.order-review summary{cursor:pointer;font-weight:650;padding-block:10px}
+.order-review summary small{margin-inline-start:10px}
+.order-review form{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;max-width:540px;padding:clamp(12px,2vw,22px);background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.review-item{display:flex;gap:12px;align-items:center;overflow-wrap:anywhere}
+.order-review .review-item img{width:56px;height:56px;border-radius:7px;object-fit:cover}
+.review-item small{display:block;margin-top:4px}
+.order-review fieldset{padding:0;margin:0;border:0;min-width:0}
+.order-review .star-choices{display:flex;gap:0;max-width:100%}
+.order-review .star-choices label{position:relative;display:grid;place-items:center;width:44px;height:44px;font-size:31px;color:var(--ink);cursor:pointer}
+.star-choices label span{opacity:.35}
+.order-review .star-choices .gold span{opacity:1;color:#b3790a}
+[data-theme=dark] .order-review .star-choices .gold span{color:#f2c572}
+.order-review .star-choices input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.star-choices input:focus-visible+span{outline:2px solid currentColor;outline-offset:2px}
+.order-review form textarea{display:block;width:100%;min-height:100px;resize:vertical;margin-top:7px}
+.order-review form .primary{justify-self:start;padding-inline:24px}
+@media(prefers-reduced-motion:no-preference){
+ .star-choices span{transition:transform .18s,color .18s,opacity .18s}
+ .star-choices label:hover span,.star-choices input:checked+span{transform:scale(1.14)}
+}
+@media(max-width:550px){.order-review form .primary{width:100%}}

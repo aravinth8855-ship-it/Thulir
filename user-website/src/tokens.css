@@ -1,0 +1,62 @@
+/* THULIR Rose Luxury design tokens — single source of truth for the customer site.
+   Loaded last so it overrides legacy layers. Light = pearl/blush; dark = plum/charcoal. */
+:root {
+  --rose: #a23b63;
+  --rose-hover: #85304f;
+  --rose-soft: #f4dce4;
+  --champagne: #c6a675;
+  --deep-plum: #38232e;
+  --pearl: #fff8f6;
+
+  --display: "Plus Jakarta Sans", "DM Sans", "Noto Sans Tamil", system-ui, sans-serif;
+  --numeric: "Inter", "DM Sans", system-ui, sans-serif;
+  --serif: var(--display);
+
+  --radius-sm: 9px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-soft: 0 6px 24px rgb(56 35 46 / 0.06);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body,
+[data-theme="dark"] body {
+  font-family: var(--display);
+}
+
+/* Light theme */
+body {
+  --ivory: #fff8f6;
+  --surface: #ffffff;
+  --plum: #a23b63;
+  --gold: #c6a675;
+  --blush: #f4dce4;
+  --mist: #f9edf0;
+  --muted: #795c69;
+  --border: #efdee3;
+  --ink: #38232e;
+  --serif: var(--display);
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+/* Dark theme */
+[data-theme="dark"] body {
+  --ivory: #1f151b;
+  --surface: #2a1c25;
+  --plum: #f1a4c1;
+  --gold: #dfbf8e;
+  --blush: #432737;
+  --mist: #3c2735;
+  --muted: #d4b7c4;
+  --border: #523645;
+  --ink: #faeaf1;
+  --serif: var(--display);
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+/* Remove legacy serif usage entirely */
+h1, h2, h3, .logo, .marquee p, .category-symbol {
+  font-family: var(--display);
+}

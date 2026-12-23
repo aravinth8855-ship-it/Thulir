@@ -1,0 +1,181 @@
+/* Premium motion helpers. Layout-neutral: no width/height changes, no overflow leaks. */
+
+/* Button press and lift. Hover lift only on fine pointers. */
+.primary,
+.outline {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, filter 0.3s ease;
+}
+.primary:active:not(:disabled),
+.outline:active:not(:disabled) {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -12px rgba(56, 35, 46, 0.45);
+    filter: brightness(1.04);
+  }
+}
+
+/* Add-to-cart confirmation chip */
+.r3-add {
+  overflow: hidden;
+}
+.r3-add .added-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Skeleton loading */
+.skeleton-grid .skel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.skel {
+  background: linear-gradient(90deg, #f3ecef 0%, #faf6f7 50%, #f3ecef 100%);
+  background-size: 200% 100%;
+  animation: skel-shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+.skel-image {
+  aspect-ratio: 1.07;
+  width: 100%;
+}
+.skel-line {
+  height: 12px;
+  width: 100%;
+}
+.skel-line.short {
+  width: 55%;
+}
+@keyframes skel-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -20% 0; }
+}
+
+/* Wishlist heart */
+.heart > span {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skel { animation: none; }
+  .primary, .outline { transition: none !important; }
+  .primary:hover:not(:disabled), .primary:active:not(:disabled),
+  .outline:active:not(:disabled) { transform: none !important; }
+}
+
+/* Scroll reveal: only hidden when initMotionEnhancements has run (html.js-reveal). */
+[data-reveal] {
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js-reveal [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+}
+[data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Parallax banner imagery: the picture clips, the image drifts inside it. */
+.market-offer picture,
+.market-hero-picture {
+  overflow: hidden;
+  display: block;
+}
+img[data-parallax] {
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.1);
+  will-change: transform;
+}
+
+/* Dropdown and menu entrance */
+@media (prefers-reduced-motion: no-preference) {
+  .drop {
+    animation: drop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Quantity number roll (values animate via motion; these keep the box stable) */
+.qty-val {
+  display: inline-block;
+  overflow: hidden;
+  min-width: 1.6ch;
+  text-align: center;
+  vertical-align: middle;
+}
+.qty-num {
+  display: inline-block;
+}
+
+/* Search: focus ring that eases in */
+.search {
+  transition: box-shadow 0.35s ease, background-color 0.35s ease;
+}
+.search:focus-within {
+  box-shadow: 0 0 0 3px rgba(198, 166, 117, 0.45);
+}
+
+/* Hero: cinematic settle when the slide changes */
+@media (prefers-reduced-motion: no-preference) {
+  .market-hero-picture.cinematic {
+    animation: hero-cine 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes hero-cine {
+  from { transform: scale(1.08); opacity: 0.35; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Cart drawer: backdrop fades in, items settle in one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .shade {
+    animation: fade-in 0.28s ease both;
+  }
+  .drawer .bag-item {
+    animation: drawer-item 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .drawer .bag-item:nth-child(2) { animation-delay: 0.05s; }
+  .drawer .bag-item:nth-child(3) { animation-delay: 0.1s; }
+  .drawer .bag-item:nth-child(4) { animation-delay: 0.15s; }
+  .drawer .bag-item:nth-child(5) { animation-delay: 0.2s; }
+  .drawer .bag-item:nth-child(n+6) { animation-delay: 0.25s; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes drawer-item {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Product image: pointer-follow zoom on fine pointers. Click-to-zoom (.zoomed) still wins. */
+@media (hover: hover) and (pointer: fine) {
+  .product-main-image {
+    cursor: zoom-in;
+  }
+  .product-main-image img.detail {
+    transform-origin: var(--ox, 50%) var(--oy, 50%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .product-main-image:hover img.detail:not(.zoomed) {
+    transform: scale(1.8);
+  }
+}
+
+/* Search: widens on focus on wide desktop screens only, where the header has room */
+@media (min-width: 1280px) and (hover: hover) {
+  .search {
+    transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+  .search:focus-within {
+    max-width: 780px;
+  }
+}

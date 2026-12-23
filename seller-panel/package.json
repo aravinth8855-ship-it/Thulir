@@ -1,0 +1,21 @@
+{
+  "name": "seller-panel",
+  "private": true,
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "7.3.8",
+    "lucide-react": "0.550.0",
+    "motion": "12.43.0",
+    "@fontsource/dm-sans": "5.3.1",
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/noto-sans-tamil": "^5.3.1"
+  },
+  "version": "1.0.0"
+}

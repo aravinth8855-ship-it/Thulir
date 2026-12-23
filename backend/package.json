@@ -1,0 +1,21 @@
+{
+  "name": "thulir-api",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "admin:create": "node --env-file-if-exists=.env create-admin.js",
+    "images:normalize": "node normalize-images.js"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "cors": "2.8.6",
+    "mysql2": "3.26.6",
+    "jsonwebtoken": "9.0.3",
+    "express-rate-limit": "8.7.6",
+    "bcryptjs": "^3.0.2",
+    "sharp": "^0.34.5",
+    "nodemailer": "^7.0.12"
+  },
+  "private": true,
+  "version": "1.0.0"
+}

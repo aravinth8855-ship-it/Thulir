@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {defaults,storefrontInput,delivery,metadataInput} from '../backend/services/storefront.js';
+const cats=[{name:'Jewellery'},{name:'Western Wear'},{name:'Ethnic Wear'}];
+const config=storefrontInput({...defaults,pins:'636001,641001 636001'},cats);
+assert.equal(config.pins,'636001,641001');
+assert.deepEqual(delivery(config,'636001'),{status:'available',minDays:3,maxDays:7});
+assert.deepEqual(delivery(config,'600001'),{status:'unavailable'});
+assert.deepEqual(delivery(defaults,'636001'),{status:'unconfigured'});
+assert.throws(()=>delivery(config,'123'),/six-digit/);
+assert.throws(()=>storefrontInput({...defaults,pins:'abc'},cats),/six-digit/);
+assert.throws(()=>storefrontInput({...defaults,maxDays:2},cats),/delivery window/);
+assert.throws(()=>storefrontInput({...defaults,festivalCategory:'Unknown'},cats),/Unknown category/);
+assert.deepEqual(metadataInput({variantGroup:' K101 ',sizeLabel:'M',colourLabel:'Rose'}),['K101','M','Rose','','']);
+assert.throws(()=>metadataInput({sizeLabel:'a'.repeat(41)}),/field lengths/);
+console.log('PASS: homepage config, delivery availability, invalid input and SKU metadata');

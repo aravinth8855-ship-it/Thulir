@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* Rose Luxury shared tokens. Locally bundled DM Sans is the offline fallback. */
+:root{--rose:#a23b63;--rose-hover:#85304f;--pearl:#fff8f6;--rose-blush:#f4dce4;--deep-plum:#38232e;--champagne:#c6a675;--display:'Plus Jakarta Sans','DM Sans','Noto Sans Tamil',sans-serif;--numeric:Inter,'DM Sans',sans-serif}
+body{font-family:var(--display);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body,input,textarea,select,button{font-family:var(--display);font-weight:500}
+body{--serif:var(--display)}
+h1,h2,h3{font-family:var(--display);font-weight:750;letter-spacing:-.045em;line-height:1.2}
+.logo{font:800 clamp(27px,2.6vw,40px)/1 var(--display);letter-spacing:-.065em;gap:7px;color:var(--plum)}
+.logo svg{height:40px;width:40px;stroke:currentColor}.wordmark-dot{color:var(--gold)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.48}.primary{background:var(--rose)!important;border-radius:10px;color:white!important;font-weight:700;min-height:44px;box-shadow:0 5px 12px #a23b631a}.primary:hover:not(:disabled){background:var(--rose-hover)!important;transform:translateY(-2px)}
+.outline{border-radius:10px;min-height:40px;background:var(--surface);border-color:var(--border);font-weight:650}
+input:not([type=checkbox]):not([type=radio]),textarea,select{border-radius:9px;min-width:0;max-width:100%;background:var(--surface);color:var(--ink);border-color:var(--border)}
+input:focus,textarea:focus,select:focus{border-color:var(--rose)}
+.local-demo-banner{background:#f4dce4;color:#752546;text-align:center;font:700 11px/1.5 var(--display);padding:7px 10px;letter-spacing:.04em;position:relative;z-index:21}
+.toast{background:#38232e;border-radius:10px;box-shadow:0 12px 36px #38232e30;font-weight:600;max-width:calc(100vw - 30px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* THULIR Admin/Seller login — approved responsive burgundy & cream layout */
+.login.portal-login{
+  position:fixed;inset:0;z-index:20;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(360px,470px);
+  align-items:stretch;gap:0;padding:clamp(22px,5vw,72px);
+  overflow:auto;background:
+    radial-gradient(ellipse at 8% 8%,rgba(255,255,255,.9),transparent 42%),
+    linear-gradient(135deg,#f8eee9 0%,#fdf9f5 52%,#ead9d4 100%);
+  backdrop-filter:none;
+}
+.portal-login>.portal-intro{
+  position:relative;display:flex;flex-direction:column;justify-content:center;
+  gap:20px;min-width:0;padding:clamp(28px,5vw,76px);
+  color:#fff;background:linear-gradient(145deg,#751536 0%,#501026 100%);
+  border-radius:28px 0 0 28px;overflow:hidden;
+}
+.portal-login>.portal-intro:after{
+  content:"";position:absolute;width:420px;height:420px;right:-160px;bottom:-220px;
+  border:1px solid rgba(255,255,255,.18);border-radius:50%;
+  box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025);
+}
+.portal-login>.portal-intro .logo{color:#fff;margin:0 0 22px}
+.portal-login>.portal-intro .eyebrow{font-size:12px;letter-spacing:.16em;font-weight:700;color:#f2d9df}
+.portal-login>.portal-intro h1{max-width:620px;margin:0;font-size:clamp(30px,4vw,52px);line-height:1.08;letter-spacing:-.045em;color:#fff}
+.portal-login>.portal-intro p{max-width:520px;margin:0;color:#f6e9ec;font-size:16px;line-height:1.75}
+.portal-login .portal-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin-top:14px}
+.portal-login .portal-features span{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid rgba(255,255,255,.2);border-radius:12px;color:#fff;background:rgba(255,255,255,.07);font-size:13px}
+.portal-login .portal-features b{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.14);color:#fff}
+.portal-login>section{
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+  width:100%;max-height:none;overflow:auto;padding:clamp(24px,4vw,54px);
+  border:1px solid #f0e3df;border-left:0;border-radius:0 28px 28px 0;
+  background:#fffdfa;box-shadow:0 24px 70px rgba(67,16,36,.12);
+}
+.portal-login>section>.logo{display:none}
+.portal-login .auth-form{width:100%;max-width:420px;margin:0 auto;gap:15px}
+.portal-login .auth-form .eyebrow{font-size:11px;letter-spacing:.16em;color:#8a3150;font-weight:700}
+.portal-login .auth-form h3{margin:0;color:#501026;font-size:clamp(25px,3vw,32px);line-height:1.15;letter-spacing:-.035em}
+.portal-login .auth-form>p{margin:-4px 0 4px;color:#77666b;line-height:1.55}
+.portal-login .auth-form label:not(.terms-check){display:grid;gap:7px;color:#39272e;font-size:13px;font-weight:600}
+.portal-login .auth-form input:not([type=checkbox]):not([type=radio]),.portal-login .auth-form select,.portal-login .auth-form textarea{
+  width:100%;min-height:48px;padding:12px 14px;border:1px solid #e7dadd;border-radius:11px;background:#fff;color:#302329;font:inherit
+}
+.portal-login .password-field{position:relative;display:flex;align-items:center}
+.portal-login .password-field>label{flex:1;min-width:0}
+.portal-login .password-field .password-visibility{position:absolute;right:8px;bottom:5px;min-height:38px;border:0;background:transparent;color:#701831}
+.portal-login .auth-form .terms-check{display:flex;align-items:center;gap:9px;color:#59484e;font-size:13px}
+.portal-login .auth-form .terms-check input{accent-color:#701831;width:16px;height:16px}
+.portal-login .auth-form>button.primary{width:100%;min-height:50px;margin-top:3px;border:0;border-radius:11px!important;background:linear-gradient(100deg,#761638,#571027)!important;color:#fff!important;font-weight:700;box-shadow:0 8px 18px rgba(112,24,49,.16)!important}
+.portal-login .auth-form>button:not(.primary),.portal-login .auth-form .seller-signup{align-self:center;border:0;background:transparent;color:#701831;font-weight:600;text-decoration:none}
+.portal-login .auth-form>button:focus-visible,.portal-login .auth-form input:focus-visible{outline:3px solid rgba(162,59,99,.25);outline-offset:2px}
+.portal-login .demo-login-note{padding:9px 12px;border-radius:9px;background:#f7edf0;color:#701831;font-size:12px}
+@media(max-width:760px){
+ .login.portal-login{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center;padding:16px;gap:0}
+ .portal-login>.portal-intro{width:min(100%,480px);padding:23px 22px 25px;border-radius:22px 22px 0 0;gap:10px}
+ .portal-login>.portal-intro .logo{margin:0 0 5px}
+ .portal-login>.portal-intro h1{font-size:clamp(23px,6vw,30px)}
+ .portal-login>.portal-intro p{font-size:13px;line-height:1.5}
+ .portal-login .portal-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:4px}
+ .portal-login .portal-features span{padding:8px;font-size:11px;gap:7px}
+ .portal-login .portal-features b{width:23px;height:23px}
+ .portal-login>section{width:min(100%,480px);padding:22px;border:1px solid #f0e3df;border-top:0;border-radius:0 0 22px 22px;max-height:none}
+ .portal-login .auth-form{gap:12px}
+ .portal-login .auth-form h3{font-size:25px}
+}
+@media(max-width:380px){
+ .login.portal-login{padding:10px}
+ .portal-login>.portal-intro,.portal-login>section{padding:18px}
+ .portal-login .portal-features span{font-size:10px}
+}

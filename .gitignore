@@ -1,0 +1,73 @@
+
+# ===================================
+# NODE DEPENDENCIES
+# ===================================
+node_modules/
+**/node_modules/
+
+# ===================================
+# BUILD OUTPUT
+# ===================================
+dist/
+**/dist/
+build/
+**/build/
+
+# ===================================
+# ENVIRONMENT FILES AND SECRETS
+# ===================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+.secret
+.secret.*
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ===================================
+# DATABASES AND LOCAL BACKUPS
+# ===================================
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.sql.gz
+*.dump
+*.bak
+
+# ===================================
+# UPLOADED USER DATA
+# ===================================
+backend/photos/
+backend/private-originals/
+backend/uploads/
+photo-backup-*/
+
+# ===================================
+# LOG FILES
+# ===================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ===================================
+# OPERATING SYSTEM FILES
+# ===================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===================================
+# TEMPORARY FILES
+# ===================================
+tmp/
+temp/
+coverage/

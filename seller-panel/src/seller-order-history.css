@@ -1,0 +1,21 @@
+/* Seller order history. All values come from immutable purchase lines and stored discounts. */
+.seller-orders{display:grid;gap:10px}
+.seller-orders .seller-order-row{display:grid;grid-template-columns:66px minmax(140px,1.3fr) minmax(245px,1fr) auto;gap:14px;align-items:center;padding:14px 10px;border-bottom:1px solid var(--border);min-width:0}
+.seller-orders .seller-order-photo{height:66px;width:66px;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--blush);display:block}
+.seller-orders .seller-order-placeholder{display:grid;place-items:center;font-size:10px;text-align:center;line-height:1.25;padding:4px;color:var(--muted)}
+.seller-order-info{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.seller-order-info>b{font-size:1rem}
+.seller-order-address summary{cursor:pointer;font-size:.8rem;color:var(--muted)}
+.seller-order-address small{display:block;margin:5px 0;overflow-wrap:anywhere}
+.seller-order-prices{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.seller-order-prices>span{display:grid;gap:3px;min-width:0}
+.seller-order-prices small{font-size:.72rem;color:var(--muted)}
+.seller-order-prices b{font-size:.92rem;white-space:nowrap}
+.seller-order-status{justify-self:end;white-space:nowrap}
+.seller-order-actions{grid-column:2/-1;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.seller-order-actions:empty{display:none}
+@media(max-width:1050px){.seller-orders .seller-order-row{grid-template-columns:60px minmax(0,1fr) auto;gap:10px}.seller-orders .seller-order-photo{width:60px;height:60px}.seller-order-prices{grid-column:2/-1;grid-row:2}.seller-order-status{grid-column:3;grid-row:1}}
+@media(max-width:550px){.seller-orders .seller-order-row{grid-template-columns:56px minmax(0,1fr);padding:10px 0;gap:8px}.seller-orders .seller-order-photo{width:56px;height:56px}.seller-order-prices{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;border-radius:6px;background:var(--blush)}.seller-order-status{grid-column:1/-1;grid-row:auto;justify-self:start}.seller-order-actions{grid-column:1/-1;justify-content:flex-start}}
+.panel .seller-orders .line img.seller-order-photo{width:66px;height:66px;object-fit:cover}
+@media(max-width:1050px){.panel .seller-orders .line img.seller-order-photo{width:60px;height:60px}}
+@media(max-width:550px){.panel .seller-orders .line img.seller-order-photo{width:56px;height:56px}}

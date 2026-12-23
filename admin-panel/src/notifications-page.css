@@ -1,0 +1,11 @@
+/* Dedicated notification page layouts for admin and seller portals. */
+.notifications-page,.seller-notifications-page{display:grid;gap:12px;min-width:0}
+.notifications-page>.between,.seller-notifications-page>.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.notification-empty{display:grid;justify-items:center;gap:9px;min-height:190px;align-content:center;padding:24px;border:1px dashed var(--border);border-radius:16px;background:var(--surface);text-align:center;color:var(--muted)}
+.notification-empty>svg{width:28px;height:28px;color:#8d3857}.notification-empty>b{color:var(--ink);font-size:15px}.notification-empty>p{max-width:420px;font-size:12px;line-height:1.5}
+.notification-page-row,.seller-notification-row{display:flex;align-items:center;gap:12px;width:100%;min-width:0;padding:13px 14px;border:1px solid var(--border);border-radius:13px;background:var(--surface);text-align:left;color:var(--ink)}
+.notification-page-row.unread,.seller-notification-row.unread{border-color:#e7cbd5;background:linear-gradient(110deg,#fff9f6,#fffdfb)}
+.notification-status-dot{display:block;flex:none;width:9px;height:9px;border-radius:50%;background:#9a3156}.notification-page-row.read .notification-status-dot,.seller-notification-row.read .notification-status-dot{background:#b9b1b2}
+.notification-page-copy,.seller-notification-copy{display:grid;gap:4px;flex:1;min-width:0}.notification-page-copy>b,.seller-notification-copy>b{font-size:13px;color:var(--ink)}.notification-page-copy>small,.seller-notification-copy>small{font-size:11px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.seller-notifications-page>.seller-notification-row{cursor:pointer}.seller-notification-row>.badge{flex:none}
+@media(max-width:600px){.notification-page-row,.seller-notification-row{align-items:flex-start;padding:11px;gap:9px}.notification-page-row>.outline{flex:none;align-self:center}.notification-page-copy,.seller-notification-copy{gap:5px}}

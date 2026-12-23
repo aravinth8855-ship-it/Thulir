@@ -1,0 +1,20 @@
+.seller-admin-toolbar{align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.seller-admin-toolbar label{display:grid;gap:6px;font-size:12px;font-weight:700}
+.seller-admin-table-wrap{overflow:auto}
+.seller-admin-table{min-width:1160px}
+.seller-admin-business{min-width:210px}
+.seller-admin-business b,.seller-admin-business small{display:block}
+.seller-admin-business small{margin-top:4px;color:var(--muted);overflow-wrap:anywhere}
+.seller-test-badge,.seller-live-badge{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.045em;white-space:nowrap}
+.seller-test-badge{color:#79320d;background:#fff0d9;border:1px solid #efd0a5}
+.seller-live-badge{color:#56616a;background:#f1f2f3;border:1px solid #e1e4e7}
+.seller-admin-actions-cell{min-width:290px}
+.seller-admin-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.seller-admin-actions button{min-height:34px;padding:7px 10px;font-size:11px;white-space:nowrap}
+.seller-delete-button{border:1px solid #c64a55;border-radius:8px;background:#fff7f7;color:#a72c3b;font-weight:800;cursor:pointer}
+.seller-delete-button:hover{background:#ffe9eb;border-color:#ad3040}
+.seller-delete-button:focus-visible{outline:3px solid #e7a5ad;outline-offset:2px}
+.seller-admin-hint{display:block;margin-top:6px;color:var(--muted)}
+.seller-admin-empty{padding:22px;text-align:center;color:var(--muted)}
+.seller-admin-pagination{margin-top:16px;align-items:center}
+@media(max-width:700px){.seller-admin-actions-cell{min-width:250px}.seller-admin-actions{gap:5px}.seller-admin-table{min-width:1050px}}

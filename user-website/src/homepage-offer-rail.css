@@ -1,0 +1,165 @@
+/* Round 5: geometry, responsive controls and footer only.
+   Existing motion component props, keyframes, transitions and reveal logic are unchanged. */
+
+/* Sparse bestseller catalogue: honest, compact editorial feature instead of a full-width empty card. */
+.home .shelf.r3-best-compact{
+  grid-template-columns:minmax(170px,.8fr) minmax(0,2fr);
+  padding:clamp(12px,1.6vw,24px);border:1px solid var(--border);
+  border-radius:12px;background:var(--surface);
+  align-items:center;gap:clamp(14px,2vw,28px);
+}
+.r3-best-compact .grid article{padding:8px 12px;background:var(--ivory)}
+.r3-best-compact .grid .product{grid-template-columns:clamp(86px,9vw,140px) minmax(0,1fr) auto}
+.r3-best-compact .grid .product>span{height:auto;min-height:0;overflow-wrap:anywhere}
+.r3-best-compact .grid .product>b{min-height:0;overflow-wrap:anywhere}
+.r3-best-compact .grid .picture{grid-row:1/3}
+.r3-best-compact .grid .product .price{grid-column:3;grid-row:1/3;margin:0;max-width:110px}
+@media(min-width:701px){.r3-best-compact:has(.grid article:only-child){grid-template-columns:minmax(170px,1fr) minmax(0,2fr)}}
+@media(max-width:1000px){.r3-best-compact .grid .product{grid-template-columns:90px minmax(0,1fr);grid-template-rows:auto auto auto}.r3-best-compact .grid .picture{grid-row:1/4}.r3-best-compact .grid .product .price{grid-column:2;grid-row:3;justify-content:flex-start;max-width:none;text-align:left}}
+@media(max-width:700px){.home .shelf.r3-best-compact{grid-template-columns:1fr;padding:12px;gap:10px}.r3-best-compact .grid article{padding:8px}}
+
+/* Offer rail: no arrow buttons or their reserved space. All items remain keyboard/touch scrollable. */
+.r3-offer-layout{grid-template-columns:clamp(164px,17vw,255px) minmax(0,1fr);gap:14px;}
+.r3-offer-layout .r3-offer-rail{display:block;min-width:0;align-self:stretch}
+.r3-offer-layout .r3-offer-rail .grid{padding:0 0 7px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.r3-offer-layout .r3-offer-rail .grid::-webkit-scrollbar{display:block;height:5px}
+.r3-offer-layout .r3-offer-rail .grid::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px}
+.r3-offer-layout .r3-offer-rail .grid:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.r3-offer-intro{justify-content:center;min-height:0}
+.r3-offer-intro strong{font-size:clamp(20px,2.3vw,34px);overflow-wrap:normal}
+.r3-offer-rail .grid article{padding:8px;min-width:0}
+.r3-offer-rail .grid .product>span{height:2.7em}
+.r3-offer-rail .grid .product .price{margin-top:auto}
+.r3-offer-rail .grid .r3-add{width:100%}
+
+/* Bakery uses genuine items from the existing catalogue, not an oversized category tile. */
+.r3-bakery-layout{grid-template-columns:clamp(164px,17vw,255px) minmax(0,1fr);gap:14px;align-items:stretch}
+.r3-bakery-intro{justify-content:center}
+.r3-bakery-products{min-width:0}
+.r3-bakery-products .grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;overflow:visible!important;align-items:stretch;gap:12px}
+.r3-bakery-products .grid article{border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:8px;display:flex;flex-direction:column;min-width:0}
+.r3-bakery-products .product{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;width:100%}
+.r3-bakery-products .picture{width:100%;flex-shrink:0}
+.r3-bakery-products .product>b{line-height:1.35;overflow-wrap:anywhere}
+.r3-bakery-products .product>span{line-height:1.35;min-height:2.7em;height:auto}
+.r3-bakery-products .price{margin-top:auto;flex-wrap:wrap}
+.r3-bakery-products .r3-add{margin-top:8px;width:100%;min-height:40px}
+@media(min-width:1450px){.r3-bakery-products .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:1050px){.r3-bakery-products .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:700px){.r3-offer-layout,.r3-bakery-layout{grid-template-columns:1fr;gap:10px}.r3-offer-intro,.r3-bakery-intro{padding:16px}.r3-bakery-products .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}.r3-offer-layout .r3-offer-rail .grid{grid-auto-columns:calc((100% - 10px)/2);gap:10px}.r3-offer-intro strong{font-size:24px}}
+@media(max-width:360px){.r3-offer-layout .r3-offer-rail .grid{grid-auto-columns:calc((100% - 8px)/2);gap:8px}}
+
+/* Mobile header: search shares a line with both settings; icon positions are language-independent. */
+@media(max-width:700px){
+ header .top{grid-template-columns:32px minmax(0,1fr) 36px 36px 36px;gap:5px;align-items:center}
+ header .top>.search{grid-column:1/4;grid-row:2;min-width:0}
+ header .top>.language{display:flex!important;grid-column:4;grid-row:2;min-width:0!important;width:100%;height:39px;align-items:center;justify-content:center;flex-direction:column;font-size:10px;gap:0;line-height:1.1;white-space:nowrap;}
+ header .top>.language svg{display:block;width:15px;height:15px}
+ header .top>.theme{display:flex!important;grid-column:5;grid-row:2;min-width:36px;width:36px;height:39px;justify-content:center;align-items:center}
+ header .top>.search input{font-size:12px;padding-inline:0}
+ header .top>.account-icon,header .top>.wishlist-icon,header .top>.bag-icon{justify-content:center}
+ /* Full-width existing slide imagery, layered copy and gradient; preserve cinematic scale/parallax. */
+ .market-hero{display:grid;grid-template-columns:1fr;grid-template-rows:1fr;min-height:clamp(320px,96vw,420px);height:auto;padding:0;background:#3d1029;align-items:end}
+ .market-hero-picture{position:absolute;inset:0;width:100%;height:100%;min-height:0;z-index:-2}
+ .market-hero-picture .market-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+ .hero-product .market-hero-picture .market-hero-photo{object-fit:contain;object-position:center top;background:#ecd9df}
+ .market-hero:after,.hero-product:after{display:block;position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,transparent 4%,#3b102228 27%,#390b27b5 52%,#390b27f5 83%,#390b27 100%);pointer-events:none}
+ .market-hero-copy{grid-column:1;grid-row:1;align-self:end;justify-content:flex-end;padding:clamp(116px,34vw,170px) 20px 54px;width:100%;max-width:100%;min-width:0;z-index:1}
+ .market-hero-copy h1{font-size:clamp(26px,7.8vw,37px);line-height:1.12;max-width:95%;margin:8px 0}
+ .market-hero-copy .eyebrow{font-size:10px;letter-spacing:.12em}
+ .market-hero-copy p{font-size:13px;line-height:1.45;margin-bottom:4px;max-width:32ch}
+ .market-hero-copy .primary{min-height:40px;font-size:13px;padding:10px 15px;margin-top:9px}
+ .market-hero-copy .hero-price strong{font-size:23px}
+ .market-hero-copy .hero-discount{margin:3px 0;padding:4px 7px}
+ .market-slide-controls{bottom:10px;z-index:2}
+ :lang(ta) .market-hero-copy h1{font-size:clamp(22px,6.4vw,31px);line-height:1.3;letter-spacing:0}
+}
+
+/* Footer: blush newsletter, deep burgundy navigation and compact legal strip. */
+footer.thulir-footer{
+ --foot-bg:#3b1028;--foot-ink:#fff8f4;--foot-gold:#f1d09a;--foot-line:#e7c58a55;--news-bg:#faebe8;--news-ink:#64133d;--news-muted:#614550;
+ background:var(--foot-bg)!important;color:var(--foot-ink);padding:0!important;
+}
+[data-theme=dark] footer.thulir-footer{--foot-bg:#280f20;--foot-ink:#f9edf3;--foot-gold:#e8c891;--news-bg:#402539;--news-ink:#f6d5e3;--news-muted:#e4cdd7;--foot-line:#ddbd8250}
+footer.thulir-footer .footer-intro{background:var(--news-bg)!important;color:var(--news-ink)!important;border:0;border-radius:0!important;min-height:0!important;margin:0!important;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;padding:clamp(22px,2.8vw,42px) max(4%,calc((100% - 1600px)/2))!important}
+footer.thulir-footer .footer-intro h2{font-size:clamp(23px,2.3vw,36px)!important;line-height:1.2;color:var(--news-ink);margin:5px 0 8px}
+footer.thulir-footer .footer-intro p,footer.thulir-footer .footer-intro label,footer.thulir-footer .footer-intro .eyebrow{color:var(--news-muted)!important}
+footer.thulir-footer .footer-intro p{margin:0}
+footer.thulir-footer .footer-intro form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:end;min-width:0;margin:0}
+footer.thulir-footer .footer-intro form>label:first-child{grid-column:1;grid-row:1;min-width:0;display:grid;gap:5px}
+footer.thulir-footer .footer-intro .terms-check{grid-row:2;grid-column:1/-1;font-size:12px;min-width:0;display:flex;align-items:center;gap:7px}
+footer.thulir-footer .footer-intro input[type=email]{width:100%;min-width:0;min-height:43px;border:1px solid var(--border);border-radius:6px;background:var(--surface)!important;color:var(--ink)!important;padding:10px}
+footer.thulir-footer .footer-intro .primary{grid-column:2;grid-row:1;min-height:43px;border-radius:6px;background:#68143d!important;color:#fff7f3!important;padding:10px 16px;white-space:nowrap}
+[data-theme=dark] footer.thulir-footer .footer-intro .primary{background:#a23b63!important}
+footer.thulir-footer .newsletter-thanks{color:var(--news-ink);display:flex;align-items:center;gap:12px;margin:0;padding:10px 0;min-width:0}
+footer.thulir-footer .newsletter-thanks button{color:var(--news-ink)!important}
+footer.thulir-footer .foot,footer.thulir-footer .legal{width:min(92%,1600px);margin-inline:auto}
+footer.thulir-footer .foot{grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px)!important;padding:clamp(22px,3vw,42px) 0!important;align-items:start}
+footer.thulir-footer .foot .stack{gap:10px;min-width:0}
+footer.thulir-footer .foot .logo{color:var(--foot-ink)}
+footer.thulir-footer .foot p{color:var(--foot-ink);margin:0;line-height:1.5}
+footer.thulir-footer .foot .flex{gap:12px;flex-wrap:wrap}
+footer.thulir-footer .foot summary{color:var(--foot-gold);margin:0 0 9px;font-size:15px}
+footer.thulir-footer .foot details a,footer.thulir-footer .foot details button{color:var(--foot-ink);line-height:1.4;padding:5px 0;font-size:13px}
+footer.thulir-footer .foot details a:hover,footer.thulir-footer .foot details button:hover,footer.thulir-footer .legal button:hover{color:var(--foot-gold)}
+footer.thulir-footer .legal{border-top:1px solid var(--foot-line);margin-top:0;padding:14px 0!important;gap:10px;color:var(--foot-ink);flex-wrap:wrap}
+footer.thulir-footer .legal .flex{gap:8px 16px;flex-wrap:wrap}
+footer.thulir-footer .legal span,footer.thulir-footer .legal button{font-size:12px}
+@media(min-width:701px){footer.thulir-footer .foot details summary{cursor:default;pointer-events:none}footer.thulir-footer .foot details>button,footer.thulir-footer .foot details>a{display:block}}
+@media(max-width:700px){
+ footer.thulir-footer .footer-intro{grid-template-columns:1fr;gap:12px;padding:22px 16px!important}
+ footer.thulir-footer .footer-intro h2{font-size:23px!important}
+ footer.thulir-footer .footer-intro form{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+ footer.thulir-footer .footer-intro form label{min-width:0}
+ footer.thulir-footer .footer-intro .primary{width:100%}
+ footer.thulir-footer .foot{grid-template-columns:1fr!important;gap:0!important;padding:20px 0 10px!important}
+ footer.thulir-footer .foot>.stack{padding-bottom:17px}
+ footer.thulir-footer .foot .logo{font-size:30px}
+ footer.thulir-footer .foot p{max-width:none;font-size:13px}
+ footer.thulir-footer .foot details{border-top:1px solid var(--foot-line)}
+ footer.thulir-footer .foot details:last-child{border-bottom:1px solid var(--foot-line)}
+ footer.thulir-footer .foot details summary{padding:13px 0;margin:0;font-size:14px}
+ footer.thulir-footer .foot details summary:after{content:"";border-right:1.5px solid var(--foot-gold);border-bottom:1.5px solid var(--foot-gold);width:8px;height:8px;transform:rotate(45deg);margin:3px 3px 0 0}
+ footer.thulir-footer .foot details[open] summary:after{content:"";transform:rotate(225deg);margin-top:7px}
+ footer.thulir-footer .foot details[open]>button,footer.thulir-footer .foot details[open]>a{padding:8px 0}
+ footer.thulir-footer .legal{display:grid;grid-template-columns:1fr auto;align-items:center;border:0;padding:4px 0 16px!important;gap:12px 8px}
+ footer.thulir-footer .legal .flex{grid-column:1/-1;grid-row:1;padding:6px 0 12px;border-bottom:1px solid var(--foot-line);gap:8px 14px}
+ footer.thulir-footer .legal>span:last-child{text-align:right}
+}
+
+/* Keep the bakery feature to one aligned row, even when the catalogue has many products. */
+.r3-bakery-products .grid{
+ grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 36px)/4)!important;
+ overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;padding:0 0 7px;
+ scrollbar-width:thin;scrollbar-color:var(--border) transparent;overscroll-behavior-inline:contain
+}
+.r3-bakery-products .grid article{scroll-snap-align:start}
+.r3-bakery-products .grid::-webkit-scrollbar{height:5px}
+.r3-bakery-products .grid::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px}
+.r3-bakery-products .grid:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media(min-width:1450px){.r3-bakery-products .grid{grid-auto-columns:calc((100% - 48px)/5)!important}}
+@media(max-width:1050px){.r3-bakery-products .grid{grid-auto-columns:calc((100% - 24px)/3)!important}}
+@media(max-width:700px){.r3-bakery-products .grid{grid-auto-columns:calc((100% - 9px)/2)!important}}
+@media(max-width:700px){
+ .market-hero-picture{grid-column:1/-1;grid-row:1/-1;z-index:0}
+ .market-hero-picture .market-hero-photo{z-index:0}
+ .market-hero:after,.hero-product:after{z-index:1}
+ .market-hero-copy{z-index:2}
+ .market-slide-controls{z-index:3}
+}
+footer.thulir-footer .foot a svg{width:13px;height:13px;vertical-align:middle;display:inline-block}
+/* If only a few genuine offers qualify, keep the cards compact and avoid an empty giant slab. */
+@media(min-width:701px){
+ .r3-offer-layout:has(.r3-offer-rail[data-count="1"]),.r3-offer-layout:has(.r3-offer-rail[data-count="2"]){grid-template-columns:clamp(164px,24%,270px) minmax(0,1fr)}
+ .r3-offer-rail[data-count="1"] .grid{grid-auto-columns:minmax(0,320px)}
+ .r3-offer-rail[data-count="2"] .grid{grid-auto-columns:minmax(0,min(320px,calc((100% - 12px)/2)))}
+}
+/* One bestseller stays a compact feature; price follows the title, not the viewport edge. */
+@media(min-width:701px){
+ .home .shelf.r3-best-compact:has(.grid article:only-child){max-width:960px;grid-template-columns:minmax(170px,1fr) minmax(0,2fr)}
+ .r3-best-compact:has(.grid article:only-child) .grid .product{grid-template-columns:clamp(88px,10vw,135px) minmax(0,1fr);grid-template-rows:auto auto auto;align-items:start}
+ .r3-best-compact:has(.grid article:only-child) .grid .picture{grid-column:1;grid-row:1/4}
+ .r3-best-compact:has(.grid article:only-child) .grid .product>b{align-self:end}
+ .r3-best-compact:has(.grid article:only-child) .grid .product .price{grid-column:2;grid-row:3;justify-content:flex-start;text-align:left;align-self:start;max-width:none}
+}
+.market-slide-controls button:not(.slide-dot),.marquee .marquee-pause{display:grid;place-items:center}
